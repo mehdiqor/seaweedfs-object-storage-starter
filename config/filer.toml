@@ -1,0 +1,62 @@
+# SeaweedFS Filer Configuration
+# This file configures the filer component including notifications
+
+[filer.options]
+recursive_delete = false
+max_file_name_length = 512
+
+# ============================
+# Notification Configuration
+# ============================
+
+# HTTP Webhook Notification
+# Note: SeaweedFS doesn't support custom headers in notifications
+# Authentication is done via query parameter
+[notification.http]
+enabled = true
+url = "http://webhook-api:5000/api/seaweedfs/webhook?secret=your-super-secret-key-change-in-production"
+timeout = 10
+
+# RabbitMQ (AMQP) Notification
+[notification.amqp]
+enabled = true
+url = "amqp://seaweed:seaweed123@rabbitmq:5672/"
+exchange = "seaweedfs"
+exchange_type = "fanout"
+queue_name = "seaweedfs_events"
+queue_durable = true
+
+# ============================
+# Storage Backend (LevelDB2)
+# ============================
+
+[leveldb2]
+enabled = true
+dir = "/data/filerldb2"
+
+# ============================
+# Alternative: Redis Backend
+# ============================
+
+#[redis2]
+#enabled = false
+#address = "redis:6379"
+#password = ""
+#database = 0
+
+# ============================
+# Alternative: PostgreSQL Backend
+# ============================
+
+#[postgres2]
+#enabled = false
+#hostname = "postgres"
+#port = 5432
+#username = "seaweed"
+#password = "seaweed123"
+#database = "seaweedfs"
+#schema = ""
+#sslmode = "disable"
+#connection_max_idle = 5
+#connection_max_open = 10
+#connection_max_lifetime_seconds = 600

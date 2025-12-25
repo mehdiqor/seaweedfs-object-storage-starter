@@ -1,0 +1,36 @@
+{
+  "identities": [
+    {
+      "name": "admin",
+      "credentials": [
+        {
+          "accessKey": "admin_access_key",
+          "secretKey": "admin_secret_key_change_me"
+        }
+      ],
+      "actions": [
+        "Admin",
+        "Read",
+        "Write",
+        "List",
+        "Tagging",
+        "GetBucketPolicy",
+        "PutBucketPolicy"
+      ]
+    },
+    {
+      "name": "app_user",
+      "credentials": [
+        {
+          "accessKey": "app_access_key",
+          "secretKey": "app_secret_key_change_me"
+        }
+      ],
+      "actions": [
+        "Read",
+        "Write",
+        "List"
+      ]
+    }
+  ]
+}
